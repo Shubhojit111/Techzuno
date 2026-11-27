@@ -21,6 +21,14 @@ const blogsModel = sequelize.define(
       type: DataTypes.STRING,
       allowNull: true,
     },
+    metaTitle: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    metaDescription: {
+      type: DataTypes.TEXT,
+      allowNull: true,
+    },
     status: {
       type: DataTypes.ENUM("draft", "published"),
       defaultValue: "published",

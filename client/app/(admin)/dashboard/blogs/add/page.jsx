@@ -36,6 +36,8 @@ const initialForm = {
   tagIds: [],
   newTagsInput: "",
   blogImage: "",
+  metaTitle: "",
+  metaDescription: "",
 };
 
 // Reusable Collapsible Sidebar Section Component
@@ -56,6 +58,76 @@ const SidebarSection = ({ title, isOpen, onToggle, children }) => (
     {isOpen && <div className="px-4 pb-4 space-y-3">{children}</div>}
   </div>
 );
+
+// Editable per-post SEO metadata (meta title + meta description) with a live search preview
+const SeoFields = ({ form, onChange }) => {
+  const slug = form.name
+    ? form.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)+/g, "")
+    : "";
+
+  return (
+    <div className="space-y-3.5">
+      {/* Search result preview */}
+      <div className="space-y-0.5 rounded-lg border border-white/5 bg-black/20 p-3">
+        <p className="truncate text-[11px] text-[#8ab4f8]">
+          {form.metaTitle || form.name || "Post title"}
+        </p>
+        <p className="truncate text-[10px] text-emerald-400/70">
+          techzuno.com/blogs/{slug || "slug-will-appear-here"}
+        </p>
+        <p className="line-clamp-2 text-[11px] leading-snug text-zinc-400">
+          {form.metaDescription ||
+            "Add a meta description to preview how this post appears in search results."}
+        </p>
+      </div>
+
+      {/* Meta title */}
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between">
+          <span className="text-[10px] uppercase tracking-wider text-zinc-500">
+            Meta Title
+          </span>
+          <span className="text-[10px] text-zinc-500">
+            {(form.metaTitle || "").length} / 60
+          </span>
+        </div>
+        <input
+          type="text"
+          name="metaTitle"
+          value={form.metaTitle}
+          onChange={onChange}
+          maxLength={60}
+          placeholder={form.name || "SEO title for search engines"}
+          className="w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-xs text-zinc-200 outline-none transition-colors placeholder-zinc-600 focus:border-[#03B8B8]"
+        />
+      </div>
+
+      {/* Meta description */}
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between">
+          <span className="text-[10px] uppercase tracking-wider text-zinc-500">
+            Meta Description
+          </span>
+          <span className="text-[10px] text-zinc-500">
+            {(form.metaDescription || "").length} / 160
+          </span>
+        </div>
+        <textarea
+          name="metaDescription"
+          value={form.metaDescription}
+          onChange={onChange}
+          maxLength={160}
+          rows={3}
+          placeholder="Write a short summary for search engines..."
+          className="w-full resize-none rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-xs text-zinc-200 outline-none transition-colors placeholder-zinc-600 focus:border-[#03B8B8]"
+        />
+      </div>
+    </div>
+  );
+};
 
 export default function AddBlogsPage() {
   const [categories, setCategories] = useState([]);
@@ -128,6 +200,8 @@ export default function AddBlogsPage() {
             : [],
           newTagsInput: "",
           blogImage: blog.blogImage || "",
+          metaTitle: blog.metaTitle || "",
+          metaDescription: blog.metaDescription || "",
           author: blog.User?.name || blog.User?.email || "Blog Expert",
         });
       }
@@ -223,6 +297,8 @@ export default function AddBlogsPage() {
     tagIds: form.tagIds,
     newTagNames: parseNewTags(form.newTagsInput),
     blogImage: form.blogImage,
+    metaTitle: form.metaTitle,
+    metaDescription: form.metaDescription,
   });
 
   const handleUpdate = async () => {
@@ -749,42 +825,13 @@ export default function AddBlogsPage() {
                         </div>
                       </SidebarSection>
 
-                      {/* Section 5: Yoast SEO */}
+                      {/* Section 5: SEO */}
                       <SidebarSection
-                        title="Yoast SEO"
+                        title="SEO"
                         isOpen={seoExpanded}
                         onToggle={() => setSeoExpanded(!seoExpanded)}
                       >
-                        <div className="space-y-3.5">
-                          <div className="flex flex-wrap items-center gap-3">
-                            <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(239,68,68,0.4)]" />
-                            <div className="text-xs">
-                              <span className="text-zinc-500">
-                                SEO analysis:{" "}
-                              </span>
-                              <span className="text-rose-400 font-semibold">
-                                Needs improvement
-                              </span>
-                            </div>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-3">
-                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]" />
-                            <div className="text-xs">
-                              <span className="text-zinc-500">
-                                Readability analysis:{" "}
-                              </span>
-                              <span className="text-emerald-400 font-semibold">
-                                Good
-                              </span>
-                            </div>
-                          </div>
-                          <button
-                            type="button"
-                            className="w-full text-[11px] py-2 px-3 border border-white/10 rounded-lg hover:bg-white/5 transition-colors text-center text-zinc-300 font-semibold cursor-pointer"
-                          >
-                            Improve post with Yoast SEO
-                          </button>
-                        </div>
+                        <SeoFields form={form} onChange={handleChange} />
                       </SidebarSection>
                     </div>
                   ) : (
@@ -963,6 +1010,15 @@ export default function AddBlogsPage() {
                         Set featured image
                       </span>
                     </div>
+                  </SidebarSection>
+
+                  {/* SEO */}
+                  <SidebarSection
+                    title="SEO"
+                    isOpen={seoExpanded}
+                    onToggle={() => setSeoExpanded(!seoExpanded)}
+                  >
+                    <SeoFields form={form} onChange={handleChange} />
                   </SidebarSection>
                 </div>
               ) : (

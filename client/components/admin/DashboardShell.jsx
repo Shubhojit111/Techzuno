@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useContext } from "react";
 import { AuthContext } from "@/context/AuthContext";
+import Image from "next/image";
+import Assets from "@/Assets/Assets";
 import {
   Globe,
   LayoutGrid,
@@ -20,7 +22,6 @@ import {
   X,
   PanelLeftClose,
   PanelLeftOpen,
-  Sparkle,
   Sun,
   ArrowRight,
 } from "lucide-react";
@@ -306,14 +307,12 @@ export default function DashboardShell({
             <div
               className={`flex items-center gap-3 min-w-0 overflow-hidden transition-all duration-300 ${isSidebarOpen ? "opacity-100 w-[160px]" : "opacity-0 max-w-0 overflow-hidden"}`}
             >
-              {/* Icon mark */}
-              <Sparkle className="w-5 h-5" />
-              <span
-                className={`text-white font-bold text-sm tracking-[0.15em] uppercase whitespace-nowrap
-                  transition-all duration-300 `}
-              >
-                Techzuno
-              </span>
+              <Image
+                src={Assets.logo}
+                alt="Techzuno"
+                className="h-7 w-auto max-w-[130px] object-contain"
+                priority
+              />
             </div>
 
             {/* Shrink / Expand toggle button */}
@@ -394,12 +393,11 @@ export default function DashboardShell({
             <div>
               <div className="flex items-center justify-between px-4 h-16 border-b border-white/5">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#38FFF2]/10 border border-[#38FFF2]/20 flex items-center justify-center">
-                    <Sparkle className="w-5 h-5" />
-                  </div>
-                  <span className="text-white font-bold text-sm tracking-[0.15em] uppercase">
-                    Techzuno
-                  </span>
+                  <Image
+                    src={Assets.logo}
+                    alt="Techzuno"
+                    className="h-7 w-auto max-w-[140px] object-contain"
+                  />
                 </div>
                 <button
                   onClick={() => setIsMobileOpen(false)}

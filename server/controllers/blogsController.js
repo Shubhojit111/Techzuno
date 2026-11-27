@@ -16,6 +16,8 @@ const createBlog = async (req, res) => {
       title,
       content,
       blogImage,
+      metaTitle,
+      metaDescription,
       categoryIds,
       tagIds,
       newCategoryNames,
@@ -44,6 +46,8 @@ const createBlog = async (req, res) => {
       title: title.trim(),
       content: content.trim(),
       blogImage: blogImage?.trim() || null,
+      metaTitle: metaTitle?.trim() || null,
+      metaDescription: metaDescription?.trim() || null,
       status: "published",
       userId: req.user.id,
     });
@@ -127,12 +131,13 @@ const updateBlogById = async (req, res) => {
       title,
       content,
       blogImage,
+      metaTitle,
+      metaDescription,
       categoryIds,
       tagIds,
       newCategoryNames,
       newTagNames,
     } = req.body;
-    console.log(req.body);
     const blog = await blogModel.findByPk(req.params.id, {
       include: [
         {
@@ -170,6 +175,14 @@ const updateBlogById = async (req, res) => {
 
     if (blogImage !== undefined) {
       blog.blogImage = blogImage ? blogImage.trim() : null;
+    }
+
+    if (metaTitle !== undefined) {
+      blog.metaTitle = metaTitle ? metaTitle.trim() : null;
+    }
+
+    if (metaDescription !== undefined) {
+      blog.metaDescription = metaDescription ? metaDescription.trim() : null;
     }
 
     if (!blog.title || !blog.content) {

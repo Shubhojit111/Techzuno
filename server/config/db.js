@@ -47,6 +47,38 @@ sequelize.addHook("afterConnect", async (connection) => {
   } catch {}
 });
 
+// Add per-blog SEO columns that sequelize.sync() cannot add to an existing table.
+// Idempotent: only ALTERs when the column is missing, so it is safe to run on every boot.
+const ensureBlogMetaColumns = async () => {
+  const blogModel = sequelize.models.Blog;
+  if (!blogModel) return;
+
+  const table = blogModel.getTableName();
+  const columns = [
+    { name: "metaTitle", definition: "VARCHAR(255) NULL" },
+    { name: "metaDescription", definition: "TEXT NULL" },
+  ];
+
+  try {
+    for (const column of columns) {
+      const [rows] = await sequelize.query(
+        `SELECT COLUMN_NAME FROM information_schema.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = :table AND COLUMN_NAME = :column`,
+        { replacements: { table, column: column.name } },
+      );
+
+      if (rows.length === 0) {
+        await sequelize.query(
+          `ALTER TABLE \`${table}\` ADD COLUMN \`${column.name}\` ${column.definition}`,
+        );
+        console.log(`Added column "${column.name}" to "${table}"`);
+      }
+    }
+  } catch (error) {
+    console.error("Unable to ensure blog meta columns:", error.message);
+  }
+};
+
 const connectDb = async () => {
   try {
     await sequelize.authenticate();
@@ -56,6 +88,9 @@ const connectDb = async () => {
 
     await sequelize.sync(); // Sync models with the database
     console.log("Database synchronized successfully");
+
+    await ensureBlogMetaColumns();
+
     console.log(sequelize.models)
   } catch (error) {
     console.error("Error connecting to the database:", error);

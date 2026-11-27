@@ -34,8 +34,13 @@ import NewsImage2 from "./images/NewsImage2.png";
 import NewsImage3 from "./images/NewsImage3.png";
 import NewsImage4 from "./images/NewsImage4.png";
 
+import FAQBG from "./images/FAQBG.png";
+
 import CTAImage from "./images/CTAImage.png";
+import CTAImage2 from "./images/CTAImage2.png";
 import CTABG from "./images/CTABG.png";
+import CTABG2 from "./images/CTABG2.png";
+
 import CTAArrow from "./images/CTAArrow.png";
 
 import AboutBg from "./images/AboutBg.png";
@@ -108,9 +113,13 @@ const Assets = {
 
   CommaIcon,
   CommaIconSharp,
-
+  
+  FAQBG,
+  
   CTAImage,
+  CTAImage2,
   CTABG,
+  CTABG2,
   CTAArrow,
 
   NewsImage1,
