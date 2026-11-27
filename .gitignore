@@ -9,12 +9,18 @@ node_modules/
 .env.production.local
 !.env.example
 
+# Next.js
+.next/
+out/
+
 # Coverage and Builds
 coverage/
 .nyc_output/
 build/
 dist/
+
 # Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
