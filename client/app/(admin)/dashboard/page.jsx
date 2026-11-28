@@ -72,7 +72,7 @@ export default function DashboardPage() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/dashboard/stats", {
+        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/dashboard/stats`, {
           withCredentials: true,
         });
         setStats(response.data.stats);
@@ -260,7 +260,7 @@ export default function DashboardPage() {
                   <div className="w-12 h-12 rounded-lg bg-zinc-900 overflow-hidden flex-shrink-0 relative border border-zinc-800">
                     {blog.image ? (
                       <Image
-                        src={`http://localhost:5000${blog.image}`}
+                        src={`${process.env.NEXT_PUBLIC_API_URL}${blog.image}`}
                         alt={blog.title}
                         fill
                         className="object-cover"
@@ -306,7 +306,7 @@ export default function DashboardPage() {
                 <div className="w-12 h-12 rounded-full bg-zinc-800 overflow-hidden mb-3 border border-zinc-700 relative">
                   {u.profileImage ? (
                     <Image
-                      src={`http://localhost:5000${u.profileImage}`}
+                      src={`${process.env.NEXT_PUBLIC_API_URL}${u.profileImage}`}
                       alt={u.name}
                       fill
                       className="object-cover"

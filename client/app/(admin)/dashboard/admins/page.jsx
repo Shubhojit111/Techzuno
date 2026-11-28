@@ -94,7 +94,7 @@ export default function AdminsPage() {
   const fetchAdmins = useCallback(async () => {
     setLoadingAdmins(true);
     try {
-      const response = await axios.get("http://localhost:5000/api/admin", {
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/admin`, {
         withCredentials: true,
       });
       setAdmins(
@@ -187,7 +187,7 @@ export default function AdminsPage() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/admin/create",
+        `${process.env.NEXT_PUBLIC_API_URL}/api/admin/create`,
         createForm,
         { withCredentials: true },
       );
@@ -216,7 +216,7 @@ export default function AdminsPage() {
 
     try {
       const response = await axios.patch(
-        `http://localhost:5000/api/admin/admins/${selectedAdminId}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/admin/admins/${selectedAdminId}`,
         {
           name: draftProfile.name,
           email: draftProfile.email,
@@ -267,7 +267,7 @@ export default function AdminsPage() {
 
     try {
       const response = await axios.delete(
-        `http://localhost:5000/api/admin/admins/${selectedAdminId}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/admin/admins/${selectedAdminId}`,
         { withCredentials: true },
       );
       setFeedback({
@@ -289,7 +289,7 @@ export default function AdminsPage() {
   const deleteAdmin = async (admin) => {
     if (!window.confirm(`Delete ${admin.name || admin.email}?`)) return;
     try {
-      const response = await axios.delete(`http://localhost:5000/api/admin/admins/${admin.id}`, { withCredentials: true });
+      const response = await axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/admins/${admin.id}`, { withCredentials: true });
       setAdmins((prev) => prev.filter((item) => item.id !== admin.id));
       setFeedback({ type: "success", message: response.data.message || "Admin deleted" });
     } catch (error) {

@@ -28,7 +28,7 @@ export default function BlogTagsPage() {
   const loadTags = useCallback(async () => {
     setLoading(true);
     try {
-      const response = await axios.get("http://localhost:5000/api/blogs/tags", {
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/blogs/tags`, {
         withCredentials: true,
       });
       setTags(Array.isArray(response.data.tags) ? response.data.tags : []);
@@ -73,11 +73,11 @@ export default function BlogTagsPage() {
     try {
       const response = editingId
         ? await axios.patch(
-            `http://localhost:5000/api/blogs/tags/${editingId}`,
+            `${process.env.NEXT_PUBLIC_API_URL}/api/blogs/tags/${editingId}`,
             form,
             { withCredentials: true },
           )
-        : await axios.post("http://localhost:5000/api/blogs/tags", form, {
+        : await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/api/blogs/tags`, form, {
             withCredentials: true,
           });
       setFeedback({
@@ -106,7 +106,7 @@ export default function BlogTagsPage() {
     setFeedback({ type: "", message: "" });
     try {
       const response = await axios.delete(
-        `http://localhost:5000/api/blogs/tags/${id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/blogs/tags/${id}`,
         { withCredentials: true },
       );
       setFeedback({

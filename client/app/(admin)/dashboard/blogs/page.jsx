@@ -61,13 +61,13 @@ export default function BlogsPage() {
     try {
       const [blogsResponse, categoriesResponse, tagsResponse] =
         await Promise.all([
-          axios.get("http://localhost:5000/api/blogs", {
+          axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/blogs`, {
             withCredentials: true,
           }),
-          axios.get("http://localhost:5000/api/blogs/categories", {
+          axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/blogs/categories`, {
             withCredentials: true,
           }),
-          axios.get("http://localhost:5000/api/blogs/tags", {
+          axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/blogs/tags`, {
             withCredentials: true,
           }),
         ]);
@@ -177,7 +177,7 @@ export default function BlogsPage() {
 
     try {
       const response = await axios.delete(
-        `http://localhost:5000/api/blogs/${blogId}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/blogs/${blogId}`,
         {
           withCredentials: true,
         },

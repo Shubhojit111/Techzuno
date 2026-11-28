@@ -1,7 +1,7 @@
 const { DataTypes } = require("sequelize");
 const { sequelize } = require("../config/db");
 
-const tagModel = sequelize.define("Tag", {
+const tagModel = sequelize.define("tags", {
   id: {
     type: DataTypes.INTEGER,
     autoIncrement: true,

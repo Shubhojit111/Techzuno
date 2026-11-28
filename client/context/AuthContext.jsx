@@ -12,7 +12,7 @@ export function AuthProvider({ children }) {
 
   const getAuth = async () => {
     try {
-      const { data } = await axios.get("http://localhost:5000/api/auth/check", {
+      const { data } = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/check`, {
         withCredentials: true,
       });
 

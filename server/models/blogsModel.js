@@ -2,7 +2,7 @@ const { DataTypes } = require("sequelize");
 const { sequelize } = require("../config/db");
 
 const blogsModel = sequelize.define(
-  "Blog",
+  "blogs",
   {
     id: {
       type: DataTypes.INTEGER,

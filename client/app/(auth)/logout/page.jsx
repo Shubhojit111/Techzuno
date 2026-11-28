@@ -13,7 +13,7 @@ export default function LogoutPage() {
     const logoutUser = async () => {
       try {
         const response = await axios.post(
-          "http://localhost:5000/api/auth/logout",
+          `${process.env.NEXT_PUBLIC_API_URL}/api/auth/logout`,
           {}, // request body
           {
             withCredentials: true,

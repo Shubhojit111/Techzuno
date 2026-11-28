@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/blogs";
+const API_URL = `${process.env.NEXT_PUBLIC_API_URL}/api/blogs`;
 
 const buildExcerpt = (html = "", maxLength = 160) => {
   const text = String(html)

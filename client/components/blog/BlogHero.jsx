@@ -1,3 +1,5 @@
+"use client";
+
 import Assets from "@/Assets/Assets";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";

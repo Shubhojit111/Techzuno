@@ -157,16 +157,16 @@ export default function AddBlogsPage() {
     try {
       const editId = new URLSearchParams(window.location.search).get("edit");
       const requests = [
-        axios.get("http://localhost:5000/api/blogs/categories", {
+        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/blogs/categories`, {
           withCredentials: true,
         }),
-        axios.get("http://localhost:5000/api/blogs/tags", {
+        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/blogs/tags`, {
           withCredentials: true,
         }),
       ];
       if (editId) {
         requests.push(
-          axios.get(`http://localhost:5000/api/blogs/${editId}`, {
+          axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/blogs/${editId}`, {
             withCredentials: true,
           }),
         );
@@ -270,7 +270,7 @@ export default function AddBlogsPage() {
     formData.append("image", file);
 
     const response = await axios.post(
-      "http://localhost:5000/api/upload/image",
+      `${process.env.NEXT_PUBLIC_API_URL}/api/upload/image`,
       formData,
       {
         withCredentials: true,
@@ -303,7 +303,7 @@ export default function AddBlogsPage() {
 
   const handleUpdate = async () => {
     const response = await axios.patch(
-      `http://localhost:5000/api/blogs/${editingBlogId}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/api/blogs/${editingBlogId}`,
       buildPayload(),
       { withCredentials: true },
     );
@@ -317,7 +317,7 @@ export default function AddBlogsPage() {
 
   const handleCreate = async () => {
     const response = await axios.post(
-      "http://localhost:5000/api/blogs/",
+      `${process.env.NEXT_PUBLIC_API_URL}/api/blogs/`,
       buildPayload(),
       { withCredentials: true },
     );

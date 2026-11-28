@@ -268,9 +268,9 @@ const deleteBlogById = async (req, res) => {
     }
 
     // Store current categories & tags before deleting
-    const categoryIds = blog.Categories.map((category) => category.id);
+    const categoryIds = (blog.Categories || []).map((category) => category.id);
 
-    const tagIds = blog.Tags.map((tag) => tag.id);
+    const tagIds = (blog.Tags || []).map((tag) => tag.id);
 
     // Remove relationships
     await blog.setCategories([]);

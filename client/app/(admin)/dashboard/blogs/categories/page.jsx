@@ -30,7 +30,7 @@ export default function BlogCategoriesPage() {
     setLoading(true);
     try {
       const response = await axios.get(
-        "http://localhost:5000/api/blogs/categories",
+        `${process.env.NEXT_PUBLIC_API_URL}/api/blogs/categories`,
         { withCredentials: true },
       );
       console.log(response.data);
@@ -78,11 +78,11 @@ export default function BlogCategoriesPage() {
     try {
       const response = editingId
         ? await axios.patch(
-            `http://localhost:5000/api/blogs/categories/${editingId}`,
+            `${process.env.NEXT_PUBLIC_API_URL}/api/blogs/categories/${editingId}`,
             form,
             { withCredentials: true },
           )
-        : await axios.post("http://localhost:5000/api/blogs/categories", form, {
+        : await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/api/blogs/categories`, form, {
             withCredentials: true,
           });
       setFeedback({
@@ -111,7 +111,7 @@ export default function BlogCategoriesPage() {
     setFeedback({ type: "", message: "" });
     try {
       const response = await axios.delete(
-        `http://localhost:5000/api/blogs/categories/${id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/blogs/categories/${id}`,
         { withCredentials: true },
       );
       setFeedback({

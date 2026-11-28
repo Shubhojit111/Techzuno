@@ -763,7 +763,7 @@ export default function CustomTiptapEditor({ value, onChange }) {
     const formData = new FormData();
     formData.append("image", file);
 
-    const response = await axios.post("http://localhost:5000/api/upload/image", formData, {
+    const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/api/upload/image`, formData, {
       withCredentials: true,
       headers: {
         "Content-Type": "multipart/form-data",

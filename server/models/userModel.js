@@ -1,7 +1,7 @@
 const { DataTypes } = require("sequelize");
 const { sequelize } = require("../config/db");
 
-const userModel = sequelize.define("User", {
+const userModel = sequelize.define("users", {
   id: {
     type: DataTypes.INTEGER,
     autoIncrement: true,

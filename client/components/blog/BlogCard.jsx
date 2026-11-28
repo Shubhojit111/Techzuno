@@ -15,20 +15,21 @@ const getExcerpt = (html = "") =>
     .trim();
 
 export default function BlogCard({ blog }) {
+  if (!blog) return null;
 
   return (
-    <Link href={`/blogs/${blog.slug}`} className="group block w-full">
+    <Link href={`/blogs/${blog.slug || blog.id || "#"}`} className="group block w-full">
       <article className="flex flex-col w-full mt-4  rounded-xl border-white/50">
         {/* Categories */}
         <p className="text-white font-normal tracking-[0.20em] text-[10px] uppercase mb-3 leading-relaxed line-clamp-2">
-          {blog.Categories.map((cat, index) => {
+          {(blog.Categories || []).map((cat, index) => {
             return (
               <span
                 key={cat.id}
                 className="hover:text-[#38FFF2] transition-colors duration-300 "
               >
                 {cat.name || cat.slug}
-                {index < blog.Categories.length - 1 ? ", " : ""}
+                {index < (blog.Categories || []).length - 1 ? ", " : ""}
               </span>
             );
           })}

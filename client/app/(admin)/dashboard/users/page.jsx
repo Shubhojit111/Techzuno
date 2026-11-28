@@ -62,7 +62,7 @@ export default function UsersPage() {
     setLoading(true);
     try {
       const response = await axios.get(
-        "http://localhost:5000/api/admin/users",
+        `${process.env.NEXT_PUBLIC_API_URL}/api/admin/users`,
         { withCredentials: true },
       );
       const raw = Array.isArray(response.data.users) ? response.data.users : [];
@@ -136,7 +136,7 @@ export default function UsersPage() {
     if (!window.confirm(`Delete ${user.name || user.email}?`)) return;
     try {
       const response = await axios.delete(
-        `http://localhost:5000/api/admin/users/${user.id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/admin/users/${user.id}`,
         { withCredentials: true },
       );
       setUsers((prev) => prev.filter((u) => u.id !== user.id));

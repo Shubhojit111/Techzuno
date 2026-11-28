@@ -8,7 +8,7 @@ const BLOGS_PER_PAGE = 6;
 
 export default function BlogSections({ blogs, loading = false }) {
   const [page, setPage] = useState(1);
-  const safeBlogs = Array.isArray(blogs) ? blogs : [];
+  const safeBlogs = useMemo(() => Array.isArray(blogs) ? blogs.filter(Boolean) : [], [blogs]);
 
   const totalPages = Math.max(1, Math.ceil(safeBlogs.length / BLOGS_PER_PAGE));
 

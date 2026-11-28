@@ -63,14 +63,14 @@ export default function BlogDetailPage() {
 
       try {
         const blogRes = await axios.get(
-          `http://localhost:5000/api/blogs/${identifier}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/api/blogs/${identifier}`,
         );
         const currentBlog = blogRes.data.blog;
 
         if (!isActive) return;
         setBlog(currentBlog);
 
-        const allBlogsRes = await axios.get("http://localhost:5000/api/blogs");
+        const allBlogsRes = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/blogs`);
         const blogs = Array.isArray(allBlogsRes.data.blogs)
           ? allBlogsRes.data.blogs
           : [];

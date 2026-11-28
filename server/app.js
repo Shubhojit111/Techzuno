@@ -18,7 +18,10 @@ const contactRoutes = require("./routes/contactRoutes");
 
 app.use(
   cors({
-    origin: ["http://localhost:3000"],
+    origin: [
+      "http://localhost:3000",
+      process.env.FRONTEND_URL || "https://techzuno.com",
+    ].filter(Boolean),
     credentials: true,
   }),
 );

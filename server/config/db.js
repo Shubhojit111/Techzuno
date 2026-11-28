@@ -50,7 +50,7 @@ sequelize.addHook("afterConnect", async (connection) => {
 // Add per-blog SEO columns that sequelize.sync() cannot add to an existing table.
 // Idempotent: only ALTERs when the column is missing, so it is safe to run on every boot.
 const ensureBlogMetaColumns = async () => {
-  const blogModel = sequelize.models.Blog;
+  const blogModel = sequelize.models.blogs;
   if (!blogModel) return;
 
   const table = blogModel.getTableName();
