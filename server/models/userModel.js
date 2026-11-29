@@ -28,6 +28,17 @@ const userModel = sequelize.define("users", {
     type: DataTypes.JSON,
     allowNull: false,
     defaultValue: [],
+    get() {
+      const rawValue = this.getDataValue("permissions");
+      if (typeof rawValue === "string") {
+        try {
+          return JSON.parse(rawValue);
+        } catch (e) {
+          return [];
+        }
+      }
+      return rawValue || [];
+    },
   },
   phone: {
     type: DataTypes.STRING,

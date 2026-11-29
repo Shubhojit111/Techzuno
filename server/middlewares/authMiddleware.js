@@ -21,8 +21,12 @@ const isLoggedIn = async (req, res, next) => {
       });
     }
 
-    req.user = user;
-    req.permissions = resolveUserPermissions(user);
+    // Refresh user from DB to ensure fresh data
+    const freshUser = await userModel.findByPk(user.id);
+    req.user = freshUser;
+    req.permissions = resolveUserPermissions(freshUser);
+    console.log("User Permissions after refresh:", req.permissions);
+    console.log("User DB Permissions after refresh:", freshUser.permissions);
     next();
   } catch (error) {
     return res.status(401).json({
@@ -54,6 +58,7 @@ const requirePermission = (permission) => {
     }
 
     const permissions = Array.isArray(req.permissions) ? req.permissions : [];
+    console.log(`Checking permission: ${permission}. User has:`, permissions);
     if (!permissions.includes(permission)) {
       return res.status(403).json({
         message: `Forbidden: ${permission} permission required`,
