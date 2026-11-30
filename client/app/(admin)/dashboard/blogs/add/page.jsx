@@ -313,6 +313,7 @@ export default function AddBlogsPage() {
     if (response.data.blog) {
       setCreatedBlogSlug(response.data.blog.slug || response.data.blog.id);
     }
+    window.location.href = "/dashboard/blogs";
   };
 
   const handleCreate = async () => {
@@ -327,8 +328,7 @@ export default function AddBlogsPage() {
     if (response.data.blog) {
       setCreatedBlogSlug(response.data.blog.slug || response.data.blog.id);
     }
-    resetForm();
-    await loadOptions();
+    window.location.href = "/dashboard/blogs";
   };
 
   const handleSubmit = async (e) => {

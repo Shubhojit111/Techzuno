@@ -161,6 +161,9 @@ const getAuth = async (req, res) => {
     // console.log(decoded)
 
     const user = await userModel.findOne({ where: { id: decoded.id } });
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
     req.user = user;
 
     return res.status(200).json({

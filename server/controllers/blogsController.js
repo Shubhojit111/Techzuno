@@ -142,11 +142,13 @@ const updateBlogById = async (req, res) => {
       include: [
         {
           model: categoryModel,
+          as: "Categories",
           attributes: ["id"],
           through: { attributes: [] },
         },
         {
           model: tagModel,
+          as: "Tags",
           attributes: ["id"],
           through: { attributes: [] },
         },
@@ -160,9 +162,9 @@ const updateBlogById = async (req, res) => {
     }
 
     // Store previous ids so we can recalculate counts
-    const previousCategoryIds = blog.Categories.map((category) => category.id);
+    const previousCategoryIds = (blog.Categories || []).map((category) => category.id);
 
-    const previousTagIds = blog.Tags.map((tag) => tag.id);
+    const previousTagIds = (blog.Tags || []).map((tag) => tag.id);
 
     // Update blog fields
     if (title !== undefined) {
@@ -250,11 +252,13 @@ const deleteBlogById = async (req, res) => {
       include: [
         {
           model: categoryModel,
+          as: "Categories",
           attributes: ["id"],
           through: { attributes: [] },
         },
         {
           model: tagModel,
+          as: "Tags",
           attributes: ["id"],
           through: { attributes: [] },
         },

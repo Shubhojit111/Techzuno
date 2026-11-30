@@ -19,6 +19,7 @@ const getDashboardStats = async (req, res) => {
       include: [
         {
           model: userModel,
+          as: "User",
           attributes: ["id", "name", "email", "profileImage"],
         },
       ],

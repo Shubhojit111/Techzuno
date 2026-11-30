@@ -5,16 +5,19 @@ const { repairBrokenPunctuation, repairBlogHtml } = require("./textRepair");
 const blogInclude = [
   {
     model: categoryModel,
+    as: "Categories",
     attributes: ["id", "name", "slug"],
     through: { attributes: [] },
   },
   {
     model: tagModel,
+    as: "Tags",
     attributes: ["id", "name", "slug"],
     through: { attributes: [] },
   },
   {
     model: userModel,
+    as: "User",
     attributes: ["id", "name", "email"],
   },
 ];
@@ -200,7 +203,7 @@ const serializeBlog = (blog) => {
 const fetchBlogById = async (id) => {
   const blog = await blogModel.findByPk(id, {
     include: blogInclude,
-    order: [[tagModel, "name", "ASC"]],
+    order: [["Tags", "name", "ASC"]],
   });
 
   return serializeBlog(blog);
